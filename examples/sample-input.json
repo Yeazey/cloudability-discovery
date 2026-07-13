@@ -1,0 +1,120 @@
+{
+  "company": {
+    "name": "Acme Corp",
+    "ticker": "ACME",
+    "website": "https://acme.com",
+    "industry": "Technology / SaaS",
+    "revenue": "$2.5B",
+    "revenue_numeric": 2.5,
+    "employees": 5200,
+    "hq_location": "San Francisco, CA",
+    "founded": "2012",
+    "ownership": "Public (NYSE: ACME)",
+    "description": "Acme Corp is a leading enterprise SaaS platform providing AI-powered business intelligence to Fortune 500 companies. They serve 3,000+ enterprise customers across financial services, healthcare, and retail.",
+    "market_cap": "$15B"
+  },
+  "icp_score": {
+    "total": 75,
+    "breakdown": {
+      "Estimated cloud spend >$5M/year": 20,
+      "Multi-cloud confirmed (2+ providers)": 15,
+      "Kubernetes / containers at scale": 10,
+      "Cost reduction mandate (CEO/CFO quote)": 10,
+      "Large org (>2000 employees)": 5,
+      "No FinOps tool detected OR native tools only": 10,
+      "Using a competitor tool (displacement)": 5
+    },
+    "interpretation": "🟡 Good fit — worth exploring",
+    "color": "yellow"
+  },
+  "cloud_spend": {
+    "low_estimate": 150,
+    "high_estimate": 280,
+    "methodology": "revenue_based",
+    "confidence": "medium",
+    "evidence": [
+      "Revenue-based: $2.5B × 12% IT × 70% cloud = $210M",
+      "Employee-based: 5,200 × $20K/employee = $104M",
+      "CFO mentioned 'cloud infrastructure costs grew 40% YoY' on Q2 earnings call"
+    ],
+    "providers_confirmed": ["AWS", "Azure"],
+    "providers_likely": ["GCP"],
+    "commitment_signals": [
+      "3-year AWS Enterprise Discount Program mentioned in 10-K",
+      "Azure MACC referenced in job posting for Cloud Finance Manager"
+    ]
+  },
+  "hypothesis": {
+    "statement": "Acme Corp is likely overspending on cloud by 20-30% due to multi-cloud complexity and rapid AI workload growth outpacing their ability to optimize commitments and allocate costs to product lines.",
+    "trigger": "Their CFO flagged 'cloud cost discipline' as a priority on the Q2 2026 earnings call, and they just posted for a Senior FinOps Engineer — their first dedicated FinOps hire.",
+    "evidence": [
+      "Multi-cloud (AWS + Azure) confirmed via 10-K",
+      "CFO cost discipline quote on earnings call",
+      "First FinOps hire posted (building the practice)",
+      "40% YoY cloud growth outpacing revenue growth (28%)",
+      "No third-party FinOps tool detected"
+    ]
+  },
+  "finops_maturity": "Walk",
+  "tech_signals": [
+    {"category": "cloud_provider", "name": "AWS", "status": "confirmed", "source": "10-K filing: 'primary cloud infrastructure provider'"},
+    {"category": "cloud_provider", "name": "Azure", "status": "confirmed", "source": "Job posting: 'Azure Kubernetes Service clusters'"},
+    {"category": "cloud_provider", "name": "GCP", "status": "likely", "source": "BigQuery mentioned in data eng job posting"},
+    {"category": "container", "name": "Kubernetes (EKS + AKS)", "status": "confirmed", "source": "Multiple job postings reference K8s"},
+    {"category": "container", "name": "Docker", "status": "confirmed", "source": "DevOps engineer job posting"},
+    {"category": "iac", "name": "Terraform", "status": "confirmed", "source": "SRE job posting: 'Terraform expertise required'"},
+    {"category": "iac", "name": "Ansible", "status": "likely", "source": "Configuration management mentioned in SRE role"},
+    {"category": "ai_ml", "name": "SageMaker", "status": "confirmed", "source": "ML Engineer job posting"},
+    {"category": "ai_ml", "name": "Azure OpenAI", "status": "confirmed", "source": "Press release: 'Integrating Azure OpenAI for customer insights'"},
+    {"category": "observability", "name": "Datadog", "status": "confirmed", "source": "Job posting: 'Datadog dashboards and monitors'"},
+    {"category": "data", "name": "Snowflake", "status": "confirmed", "source": "Data analyst job posting"},
+    {"category": "data", "name": "Databricks", "status": "likely", "source": "ML platform job mentions 'lakehouse architecture'"}
+  ],
+  "finops_signals": [
+    {"signal_type": "job_posting", "description": "Hiring Senior FinOps Engineer (first dedicated role)", "strength": "high", "source": "LinkedIn", "url": null},
+    {"signal_type": "cost_mandate", "description": "CFO: 'cloud cost discipline is a top-3 priority for FY27'", "strength": "high", "source": "Q2 2026 Earnings Call", "url": null},
+    {"signal_type": "org_change", "description": "New CTO hired from Netflix (Jan 2026) — evaluating tooling", "strength": "medium", "source": "Press release", "url": null},
+    {"signal_type": "tool_mention", "description": "Job posting mentions 'AWS Cost Explorer' as current tool", "strength": "medium", "source": "FinOps Engineer job posting", "url": null}
+  ],
+  "competitors": [
+    {"tool_name": "AWS Cost Explorer", "detection_source": "Job posting mentions as current tool", "displacement_angle": "Single cloud only — no Azure visibility, no container allocation, no optimization automation", "url": null}
+  ],
+  "executives": [
+    {"title": "CEO", "name": "Sarah Chen", "relevance": "Drives growth strategy; signed off on cloud cost priority"},
+    {"title": "CTO", "name": "Marcus Williams", "relevance": "New hire from Netflix (Jan 2026); evaluating all infrastructure tooling"},
+    {"title": "CFO", "name": "David Park", "relevance": "Publicly stated cloud cost discipline priority; controls budget"},
+    {"title": "VP Engineering", "name": "Elena Rodriguez", "relevance": "Owns the engineering org consuming cloud resources"},
+    {"title": "VP Infrastructure / SRE", "name": "Unknown", "relevance": "Key target — owns the cloud bill operationally"}
+  ],
+  "recent_news": [
+    "Jul 2026: Posted Senior FinOps Engineer role (first dedicated FinOps hire)",
+    "Jun 2026: Q2 2026 earnings — CFO highlighted 'cloud cost discipline' as FY27 priority",
+    "May 2026: Announced Azure OpenAI integration for enterprise customers",
+    "Jan 2026: Hired new CTO Marcus Williams from Netflix",
+    "Dec 2025: 10-K disclosed $180M in cloud hosting costs (up 40% YoY)"
+  ],
+  "discovery_questions": [
+    "How do you currently allocate cloud costs across your product lines and customers?",
+    "With AWS and Azure both growing, how do you maintain visibility across both clouds?",
+    "Your CFO mentioned 'cloud cost discipline' — what does success look like for that initiative?",
+    "Who owns commitment purchases (RIs, Savings Plans, MACC) today?",
+    "How does your new CTO think about build-vs-buy for infrastructure tooling?",
+    "With K8s running on both EKS and AKS, how granular is your container cost visibility?",
+    "If you could save 20-30% on cloud, what would that free up for your AI roadmap?"
+  ],
+  "value_props": [
+    {"signal": "Multi-cloud (AWS + Azure)", "positioning": "Unified cost visibility, normalization, and optimization across both clouds — one source of truth"},
+    {"signal": "Kubernetes at scale (EKS + AKS)", "positioning": "IBM owns Kubecost: container cost allocation to namespace, pod, and label level for team chargeback"},
+    {"signal": "AI workloads growing fast", "positioning": "AI model cost intelligence — track SageMaker + Azure OpenAI costs by use case and customer"},
+    {"signal": "CFO cost mandate", "positioning": "Executive dashboards and automated reporting that answer board-level questions about cloud ROI"},
+    {"signal": "First FinOps hire", "positioning": "Accelerate their FinOps practice: Day 1 visibility, quick savings wins, and a proven framework"},
+    {"signal": "Native tools only (Cost Explorer)", "positioning": "10x more capability: rightsizing, anomaly detection, commitment optimization, container allocation"}
+  ],
+  "objections": [
+    {"objection": "We're just hiring our first FinOps person — too early for tooling", "response": "Actually, this is the ideal time. Give your FinOps hire a platform from day one instead of spending 6 months building dashboards. They'll deliver savings in weeks, not quarters."},
+    {"objection": "AWS Cost Explorer works fine for now", "response": "It's great for AWS visibility. But your Azure spend is growing, your K8s costs aren't allocated, and you have no optimization automation. How much time does your team spend manually reconciling?"},
+    {"objection": "Our new CTO wants to evaluate everything first", "response": "Perfect — we'd love to be part of that evaluation. We can run a free assessment showing your current optimization opportunities across both clouds. No commitment, just data."},
+    {"objection": "We don't have budget for this right now", "response": "Understood. But on $200M+ cloud spend, we typically find $30-50M in savings. The tool pays for itself 50x over. Would a quick ROI analysis help make the business case?"}
+  ],
+  "recommended_next_step": "Request a 30-minute technical conversation with the VP Infrastructure/SRE team, positioned as a 'free multi-cloud cost assessment.' Offer to show optimization opportunities across their AWS + Azure footprint with no commitment required. The new CTO evaluating tooling is the ideal entry point."
+}

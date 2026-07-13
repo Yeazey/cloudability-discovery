@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discovery Brief: {{ brief.company.name }} | IBM Cloudability</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f7fa;color:#1a1a2e;line-height:1.6}
+.header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:2rem 2rem 1rem;position:relative}
+.header h1{font-size:2rem;font-weight:700;margin-bottom:.25rem}
+.header .subtitle{opacity:.8;font-size:.95rem}
+.icp-badge{position:absolute;top:1.5rem;right:2rem;background:{% if brief.icp_score.color == 'green' %}#00c853{% elif brief.icp_score.color == 'yellow' %}#ffd600{% elif brief.icp_score.color == 'orange' %}#ff9800{% else %}#e94560{% endif %};color:#fff;font-size:1.5rem;font-weight:800;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 4px 15px rgba(0,200,83,.4)}
+.icp-badge small{font-size:.6rem;font-weight:400;opacity:.9}
+.export-btn{position:fixed;top:1rem;right:1rem;background:#e94560;color:#fff;border:none;padding:.6rem 1.2rem;border-radius:6px;cursor:pointer;font-weight:600;font-size:.85rem;z-index:1000;box-shadow:0 2px 8px rgba(233,69,96,.3)}
+.container{max-width:960px;margin:0 auto;padding:1.5rem}
+.tab-nav{display:flex;flex-wrap:wrap;gap:.25rem;background:#fff;padding:.5rem;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:1.5rem;position:sticky;top:0;z-index:100}
+.tab-btn{padding:.5rem .9rem;border:none;background:transparent;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:500;color:#555;transition:all .2s}
+.tab-btn.active{background:#1a1a2e;color:#fff}
+.tab-btn:hover:not(.active){background:#f0f0f0}
+.tab-content{display:none;background:#fff;border-radius:12px;padding:2rem;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.tab-content.active{display:block}
+.card{background:#f8f9fc;border-radius:8px;padding:1.25rem;margin-bottom:1rem;border-left:4px solid #1a1a2e}
+.card.green{border-left-color:#00c853} .card.red{border-left-color:#e94560} .card.blue{border-left-color:#0f3460} .card.orange{border-left-color:#ff9800}
+.card h3{font-size:.95rem;margin-bottom:.5rem;color:#1a1a2e}
+.card p,.card li{font-size:.88rem;color:#444}
+.card ul,.card ol{padding-left:1.2rem}
+.card ul li,.card ol li{margin-bottom:.3rem}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem}
+.metric-box{background:#f8f9fc;border-radius:8px;padding:1rem;text-align:center}
+.metric-box .value{font-size:1.4rem;font-weight:700;color:#1a1a2e}
+.metric-box .label{font-size:.75rem;color:#666;margin-top:.25rem}
+.source{font-size:.72rem;color:#999;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.85rem}
+th{background:#f0f2f5;padding:.6rem;text-align:left;font-weight:600;border-bottom:2px solid #e0e0e0}
+td{padding:.6rem;border-bottom:1px solid #eee}
+h2{font-size:1.3rem;margin-bottom:1rem;color:#1a1a2e}
+.hypothesis-box{background:linear-gradient(135deg,#1a1a2e,#0f3460);color:#fff;border-radius:10px;padding:1.5rem;margin-bottom:1.5rem}
+.hypothesis-box h3{color:#64ffda;margin-bottom:.5rem}
+.hypothesis-box p{font-size:.92rem;line-height:1.7;opacity:.95}
+.tech-item{display:flex;align-items:center;gap:.5rem;padding:.5rem;font-size:.85rem}
+.status{width:10px;height:10px;border-radius:50%;display:inline-block}
+.status.confirmed{background:#00c853} .status.likely{background:#ff9800} .status.unknown{background:#ccc}
+.footer{text-align:center;padding:2rem;font-size:.75rem;color:#999}
+@media print{.tab-nav,.export-btn{display:none!important}.tab-content{display:block!important;page-break-before:always}.tab-content:first-of-type{page-break-before:avoid}body{font-size:10pt;color:#000;background:#fff}.header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<button class="export-btn" onclick="window.print()">📥 Export PDF</button>
+<div class="header">
+<div style="max-width:960px;margin:0 auto">
+<h1>{{ brief.company.name }}{% if brief.company.ticker %} ({{ brief.company.ticker }}){% endif %}</h1>
+<div class="subtitle">Discovery Brief for IBM Cloudability | Generated {{ brief.generated_at }}</div>
+</div>
+<div class="icp-badge">{{ brief.icp_score.total }}<small>ICP</small></div>
+</div>
+<div class="container">
+<nav class="tab-nav">
+<button class="tab-btn active" onclick="showTab('exec')">🎯 Executive Brief</button>
+<button class="tab-btn" onclick="showTab('spend')">💰 Cloud Spend</button>
+<button class="tab-btn" onclick="showTab('tech')">🔧 Tech Footprint</button>
+<button class="tab-btn" onclick="showTab('finops')">👥 FinOps Signals</button>
+<button class="tab-btn" onclick="showTab('competitive')">⚔️ Competitive</button>
+<button class="tab-btn" onclick="showTab('company')">📊 Fundamentals</button>
+<button class="tab-btn" onclick="showTab('talking')">💬 Talking Points</button>
+</nav>
+
+<!-- TAB 1: Executive Brief -->
+<div id="tab-exec" class="tab-content active">
+<h2>🎯 Executive Brief</h2>
+<div class="hypothesis-box">
+<h3>HYPOTHESIS</h3>
+<p>{{ brief.hypothesis.statement }}</p>
+</div>
+<div class="card green">
+<h3>⚡ Why Now</h3>
+<p>{{ brief.hypothesis.trigger }}</p>
+</div>
+<div class="metric-grid">
+<div class="metric-box"><div class="value">{{ brief.icp_score.total }}/100</div><div class="label">ICP Score</div></div>
+<div class="metric-box"><div class="value">${{ "%.0f"|format(brief.cloud_spend.low_estimate) }}M–${{ "%.0f"|format(brief.cloud_spend.high_estimate) }}M</div><div class="label">Est. Annual Cloud Spend</div></div>
+<div class="metric-box"><div class="value">{{ brief.finops_maturity }}</div><div class="label">FinOps Maturity</div></div>
+<div class="metric-box"><div class="value">{{ brief.cloud_spend.providers_confirmed|length }} Clouds</div><div class="label">{{ brief.cloud_spend.providers_confirmed|join(' + ') }}</div></div>
+</div>
+{% if brief.discovery_questions %}
+<div class="card blue">
+<h3>❓ Top Discovery Questions</h3>
+<ol>
+{% for q in brief.discovery_questions[:3] %}
+<li>{{ q }}</li>
+{% endfor %}
+</ol>
+</div>
+{% endif %}
+{% if brief.recommended_next_step %}
+<div class="card">
+<h3>🎯 Recommended Next Step</h3>
+<p>{{ brief.recommended_next_step }}</p>
+</div>
+{% endif %}
+</div>
+
+<!-- TAB 2: Cloud Spend -->
+<div id="tab-spend" class="tab-content">
+<h2>💰 Cloud Spend Signals</h2>
+<div class="metric-grid">
+<div class="metric-box"><div class="value">${{ "%.0f"|format(brief.cloud_spend.low_estimate) }}M</div><div class="label">Low Estimate</div></div>
+<div class="metric-box"><div class="value">${{ "%.0f"|format(brief.cloud_spend.high_estimate) }}M</div><div class="label">High Estimate</div></div>
+<div class="metric-box"><div class="value">{{ brief.cloud_spend.confidence|capitalize }}</div><div class="label">Confidence</div></div>
+<div class="metric-box"><div class="value">{{ brief.cloud_spend.methodology|replace('_', ' ')|title }}</div><div class="label">Method</div></div>
+</div>
+<div class="card green">
+<h3>📊 Estimation Evidence</h3>
+<ul>
+{% for e in brief.cloud_spend.evidence %}
+<li>{{ e }}</li>
+{% endfor %}
+</ul>
+</div>
+{% if brief.cloud_spend.providers_confirmed %}
+<div class="card blue">
+<h3>☁️ Cloud Providers</h3>
+<ul>
+{% for p in brief.cloud_spend.providers_confirmed %}
+<li><strong>{{ p }} ✅</strong> Confirmed</li>
+{% endfor %}
+{% for p in brief.cloud_spend.providers_likely %}
+<li><strong>{{ p }} ❓</strong> Likely</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+{% if brief.cloud_spend.commitment_signals %}
+<div class="card orange">
+<h3>💡 Commitment Signals</h3>
+<ul>
+{% for s in brief.cloud_spend.commitment_signals %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+</div>
+
+<!-- TAB 3: Tech Footprint -->
+<div id="tab-tech" class="tab-content">
+<h2>🔧 Technology Footprint</h2>
+{% set categories = {} %}
+{% for signal in brief.tech_signals %}
+{% if signal.category not in categories %}
+{% set _ = categories.update({signal.category: []}) %}
+{% endif %}
+{% set _ = categories[signal.category].append(signal) %}
+{% endfor %}
+{% for category, signals in brief.tech_signals|groupby('category') %}
+<h3 style="margin:1.5rem 0 .5rem;text-transform:capitalize">{{ category|replace('_', ' ') }}</h3>
+{% for signal in signals %}
+<div class="tech-item">
+<span class="status {{ signal.status }}"></span>
+<strong>{{ signal.name }}</strong> — <span class="source">{{ signal.source }}</span>
+</div>
+{% endfor %}
+{% endfor %}
+</div>
+
+<!-- TAB 4: FinOps Signals -->
+<div id="tab-finops" class="tab-content">
+<h2>👥 FinOps & Buying Signals</h2>
+{% if brief.finops_signals %}
+<div class="card green">
+<h3>🔥 Detected Signals</h3>
+<table>
+<tr><th>Signal</th><th>Type</th><th>Strength</th></tr>
+{% for signal in brief.finops_signals %}
+<tr><td>{{ signal.description }}</td><td>{{ signal.signal_type|replace('_', ' ')|title }}</td><td>{{ signal.strength|capitalize }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+<div class="card blue">
+<h3>📋 FinOps Maturity: {{ brief.finops_maturity }}</h3>
+<p>
+{% if brief.finops_maturity == "Crawl" %}No formal FinOps practice detected. Lead with visibility and quick wins.
+{% elif brief.finops_maturity == "Walk" %}Early FinOps practice in place. Lead with optimization and automation.
+{% else %}Mature FinOps practice. Lead with advanced features, consolidation, and AI.{% endif %}
+</p>
+</div>
+{% if brief.executives %}
+<div class="card">
+<h3>🎯 Key Decision Makers</h3>
+<table>
+<tr><th>Title</th><th>Name</th><th>Relevance</th></tr>
+{% for exec in brief.executives %}
+<tr><td>{{ exec.title }}</td><td>{{ exec.name }}</td><td>{{ exec.relevance }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+</div>
+
+<!-- TAB 5: Competitive -->
+<div id="tab-competitive" class="tab-content">
+<h2>⚔️ Competitive Intel</h2>
+{% if brief.competitors %}
+<div class="card red">
+<h3>🔍 Detected Tools</h3>
+<table>
+<tr><th>Tool</th><th>Source</th><th>Displacement Angle</th></tr>
+{% for comp in brief.competitors %}
+<tr><td>{{ comp.tool_name }}</td><td>{{ comp.detection_source }}</td><td>{{ comp.displacement_angle }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+<div class="card green">
+<h3>🟢 No External FinOps Tool Detected</h3>
+<p>No evidence of third-party FinOps platform usage. This is likely a greenfield opportunity — they may be using native cloud tools or custom internal dashboards.</p>
+</div>
+{% endif %}
+<div class="card blue">
+<h3>💎 IBM Cloudability Advantage</h3>
+<ul>
+<li><strong>Kubecost + Cloudability</strong> — IBM owns both. Unmatched K8s + multi-cloud story.</li>
+<li><strong>Enterprise scale</strong> — Built for $100M+ cloud environments.</li>
+<li><strong>Multi-cloud normalization</strong> — AWS, Azure, GCP, OCI in one view.</li>
+<li><strong>AI cost intelligence</strong> — Track model inference costs by workload.</li>
+</ul>
+</div>
+</div>
+
+<!-- TAB 6: Company Fundamentals -->
+<div id="tab-company" class="tab-content">
+<h2>📊 Company Fundamentals</h2>
+<div class="card">
+<h3>🏢 Overview</h3>
+<p>{{ brief.company.description }}</p>
+</div>
+<div class="metric-grid">
+{% if brief.company.revenue %}<div class="metric-box"><div class="value">{{ brief.company.revenue }}</div><div class="label">Revenue</div></div>{% endif %}
+{% if brief.company.employees %}<div class="metric-box"><div class="value">{{ "{:,}".format(brief.company.employees) }}</div><div class="label">Employees</div></div>{% endif %}
+<div class="metric-box"><div class="value">{{ brief.company.industry }}</div><div class="label">Industry</div></div>
+<div class="metric-box"><div class="value">{{ brief.company.ownership }}</div><div class="label">Ownership</div></div>
+</div>
+{% if brief.executives %}
+<div class="card">
+<h3>👔 Key Executives</h3>
+<table>
+<tr><th>Title</th><th>Name</th></tr>
+{% for exec in brief.executives %}
+<tr><td>{{ exec.title }}</td><td>{{ exec.name }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+{% if brief.recent_news %}
+<div class="card">
+<h3>📰 Recent News</h3>
+<ul>
+{% for news in brief.recent_news %}
+<li>{{ news }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+</div>
+
+<!-- TAB 7: Talking Points -->
+<div id="tab-talking" class="tab-content">
+<h2>💬 Talking Points</h2>
+{% if brief.discovery_questions %}
+<div class="card green">
+<h3>❓ Discovery Questions</h3>
+<ol>
+{% for q in brief.discovery_questions %}
+<li>{{ q }}</li>
+{% endfor %}
+</ol>
+</div>
+{% endif %}
+{% if brief.value_props %}
+<div class="card blue">
+<h3>💎 Value Prop Angles</h3>
+<table>
+<tr><th>Signal</th><th>Positioning</th></tr>
+{% for vp in brief.value_props %}
+<tr><td>{{ vp.signal }}</td><td>{{ vp.positioning }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+{% if brief.objections %}
+<div class="card orange">
+<h3>🛡️ Likely Objections</h3>
+<table>
+<tr><th>Objection</th><th>Response</th></tr>
+{% for obj in brief.objections %}
+<tr><td>{{ obj.objection }}</td><td>{{ obj.response }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+</div>
+
+</div>
+<div class="footer">
+<p>Generated by IBM Cloudability Discovery Intelligence | {{ brief.generated_at }}</p>
+<p>Data sourced from public filings, earnings calls, job postings, and press releases</p>
+</div>
+<script>
+function showTab(id){
+document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+document.getElementById('tab-'+id).classList.add('active');
+event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
